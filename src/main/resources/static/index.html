@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookMyShow Search Console</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="BookMyShow search home">
+            <span class="brand-mark">b</span>
+            <span>
+                <strong>bookmyshow</strong>
+                <small>Elasticsearch search</small>
+            </span>
+        </a>
+
+        <div class="city-picker">
+            <label for="globalCity">City</label>
+            <select id="globalCity">
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Bengaluru</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <section class="search-stage search-stage-single" aria-labelledby="pageTitle">
+            <div class="stage-copy">
+                <p class="eyebrow">Movies, theatres, language, geo distance</p>
+                <h1 id="pageTitle">Find shows with relevance, filters, and nearby theatre search.</h1>
+            </div>
+        </section>
+
+        <section class="workspace" aria-label="Search workspace">
+            <aside class="controls" aria-label="Search controls">
+                <div class="tabs" role="tablist" aria-label="Search modes">
+                    <button class="tab is-active" type="button" role="tab" aria-selected="true" data-panel="moviesPanel">Movies</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-panel="filtersPanel">Filters</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-panel="theatresPanel">Theatres</button>
+                </div>
+
+                <form class="panel is-active" id="moviesPanel" data-title="Movie Search">
+                    <div class="field">
+                        <label for="movieQuery">Movie, actor, director</label>
+                        <input id="movieQuery" name="movieQuery" type="search" value="Avengers">
+                    </div>
+                    <button class="primary" type="submit">Run movie search</button>
+                    <div class="query-card">
+                        <span>GET</span>
+                        <code id="movieEndpoint">/api/movies/search?q=Avengers</code>
+                    </div>
+                </form>
+
+                <form class="panel" id="filtersPanel" data-title="Movie Filters">
+                    <div class="split">
+                        <div class="field">
+                            <label for="language">Language</label>
+                            <select id="language" name="language">
+                                <option value="hindi">Hindi</option>
+                                <option value="english">English</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="telugu">Telugu</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="genre">Genre</label>
+                            <select id="genre" name="genre">
+                                <option>Action</option>
+                                <option>Drama</option>
+                                <option>Thriller</option>
+                                <option>Comedy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="split">
+                        <div class="field">
+                            <label for="fromDate">From</label>
+                            <input id="fromDate" name="fromDate" type="date" value="2023-01-01">
+                        </div>
+                        <div class="field">
+                            <label for="toDate">To</label>
+                            <input id="toDate" name="toDate" type="date" value="2023-12-31">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="minRating">Minimum rating <span id="ratingValue">7.0</span></label>
+                        <input id="minRating" name="minRating" type="range" min="0" max="10" step="0.1" value="7">
+                    </div>
+                    <button class="primary" type="submit">Apply filters</button>
+                    <div class="query-card">
+                        <span>GET</span>
+                        <code id="filterEndpoint">/api/movies/search/filter?lang=hindi&genre=Action&minRating=7&from=2023-01-01&to=2023-12-31</code>
+                    </div>
+                </form>
+
+                <form class="panel" id="theatresPanel" data-title="Theatre Search">
+                    <div class="split">
+                        <div class="field">
+                            <label for="theatreName">Theatre brand</label>
+                            <input id="theatreName" name="theatreName" type="search" value="PVR">
+                        </div>
+                        <div class="field">
+                            <label for="theatreCity">City</label>
+                            <select id="theatreCity" name="theatreCity">
+                                <option>Mumbai</option>
+                                <option>Delhi</option>
+                                <option>Bengaluru</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="split">
+                        <div class="field">
+                            <label for="latitude">Latitude</label>
+                            <input id="latitude" name="latitude" type="number" step="0.0001" value="19.0760">
+                        </div>
+                        <div class="field">
+                            <label for="longitude">Longitude</label>
+                            <input id="longitude" name="longitude" type="number" step="0.0001" value="72.8777">
+                        </div>
+                    </div>
+                    <div class="split">
+                        <div class="field">
+                            <label for="distance">Radius km</label>
+                            <input id="distance" name="distance" type="number" min="1" max="50" value="10">
+                        </div>
+                        <div class="field">
+                            <label for="amenity">Amenity</label>
+                            <select id="amenity" name="amenity">
+                                <option value="">Any</option>
+                                <option>IMAX</option>
+                                <option>Dolby Atmos</option>
+                                <option>4DX</option>
+                                <option>Recliner</option>
+                                <option>Food Court</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-row">
+                        <button class="primary" type="submit" data-theatre-action="name">Name and city</button>
+                        <button type="submit" data-theatre-action="nearby">Nearby</button>
+                    </div>
+                    <div class="query-card">
+                        <span>GET</span>
+                        <code id="theatreEndpoint">/api/theatres/search?name=PVR&city=Mumbai</code>
+                    </div>
+                </form>
+            </aside>
+
+            <section class="results-shell" aria-live="polite" aria-busy="false">
+                <div class="results-head">
+                    <div>
+                        <p class="eyebrow">Results</p>
+                        <h2 id="resultsTitle">Movie Search</h2>
+                    </div>
+                    <span class="count" id="resultCount">0 found</span>
+                </div>
+                <div class="status" id="status">Run a search to load results from Spring Boot and Elasticsearch.</div>
+                <div class="results-grid" id="results"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
